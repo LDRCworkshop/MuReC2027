@@ -78,11 +78,45 @@ td:first-child { font-weight: 600; color: var(--primary); }
 footer { background: var(--primary); color: rgba(255,255,255,.8); padding: 28px 0; font-size: 14px; }
 footer a { color: #fff; }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 760px) {
-  nav ul { display: none; }
-  .hero { padding: 56px 0; }
-  .hero h1 { font-size: 34px; }
+/* Empêche toute image ou tableau de déborder de l'écran */
+img, table { max-width: 100%; }
+.people { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+
+/* ---------- Tablette (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  nav ul { gap: 16px; }
+  .hero { padding: 64px 0 58px; }
+  .hero h1 { font-size: 40px; }
+  section { padding: 52px 0; }
+}
+
+/* ---------- Téléphone (≤ 680px) ---------- */
+@media (max-width: 680px) {
+  body { font-size: 15.5px; }
+  .container { padding: 0 18px; }
+
+  /* Menu : passe sous le titre et défile horizontalement au doigt */
+  nav .container { flex-direction: column; align-items: flex-start; height: auto; padding-top: 10px; }
+  nav ul { width: 100%; overflow-x: auto; gap: 18px; padding: 8px 0 10px; white-space: nowrap; scrollbar-width: none; }
+  nav ul::-webkit-scrollbar { display: none; }
+  html { scroll-padding-top: 96px; }
+
+  .hero { padding: 44px 0 40px; }
+  .hero h1 { font-size: 32px; }
   .hero .subtitle { font-size: 18px; }
-  section { padding: 46px 0; }
+  .hero .meta { font-size: 14px; }
+  .btn { display: block; text-align: center; margin: 0 0 10px; }
+
+  section { padding: 40px 0; }
+  h2 { font-size: 24px; }
+  .lead { font-size: 16.5px; }
+  .box { padding: 14px 16px; }
+
+  /* Tableaux : chaque ligne devient une petite fiche */
+  table, tbody, tr, td { display: block; width: 100%; }
+  table tr:first-child { display: none; }               /* en-tête masqué */
+  tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  td { border: 0; padding: 2px 0; }
+  td[data-label]::before { content: attr(data-label) " : "; color: var(--muted); font-weight: 400; font-size: 13px; }
 }
