@@ -1,0 +1,88 @@
+/* =====================================================================
+   MuReC'27 — feuille de style
+   Pour changer l'identité visuelle, modifiez uniquement les variables
+   ci-dessous (couleurs, police, largeur).
+   ===================================================================== */
+:root {
+  --primary:   #1f3a68;   /* bleu nuit : bandeau, titres          */
+  --accent:    #2e86ab;   /* bleu clair : liens, puces, boutons  */
+  --soft:      #eef3f8;   /* fond des encarts                    */
+  --text:      #1f2933;
+  --muted:     #5b6773;
+  --border:    #e3e8ee;
+  --width:     960px;
+  --font:      "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.65; color: var(--text); background: #fff; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Navigation ---------- */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+nav .container { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+nav .brand { font-weight: 700; color: var(--primary); }
+nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+nav ul a:hover { color: var(--primary); text-decoration: none; }
+
+/* ---------- Bandeau ---------- */
+.hero { background: linear-gradient(135deg, var(--primary) 0%, #2a5486 60%, var(--accent) 130%); color: #fff; padding: 84px 0 76px; }
+.hero .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.14); padding: 5px 12px; border-radius: 20px; }
+.hero h1 { font-size: 46px; line-height: 1.15; margin: 18px 0 8px; }
+.hero .subtitle { font-size: 21px; opacity: .92; margin: 0 0 22px; }
+.hero .meta { font-size: 15px; opacity: .85; margin: 0 0 32px; }
+.btn { display: inline-block; padding: 11px 22px; border-radius: 6px; font-weight: 600; font-size: 15px; margin: 0 10px 10px 0; }
+.btn-light { background: #fff; color: var(--primary); }
+.btn-outline { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+.btn:hover { text-decoration: none; opacity: .9; }
+
+/* ---------- Sections ---------- */
+section { padding: 64px 0; }
+section:nth-of-type(even) { background: #fafbfc; }
+h2 { font-size: 28px; color: var(--primary); margin: 0 0 8px; }
+h2::after { content: ""; display: block; width: 44px; height: 3px; background: var(--accent); margin-top: 10px; border-radius: 2px; }
+h3 { font-size: 18px; color: var(--primary); margin: 28px 0 10px; }
+p { margin: 14px 0; }
+.lead { font-size: 18px; color: var(--muted); }
+
+ul.check { list-style: none; padding: 0; }
+ul.check li { position: relative; padding-left: 26px; margin: 8px 0; }
+ul.check li::before { content: "▸"; position: absolute; left: 4px; color: var(--accent); }
+
+/* ---------- Thématiques ---------- */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 20px; }
+.topics div { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 12px 16px; font-size: 15px; }
+
+/* ---------- Tableaux ---------- */
+table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+td:first-child { font-weight: 600; color: var(--primary); }
+.tba { color: var(--muted); font-style: italic; }
+
+/* ---------- Encart ---------- */
+.box { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 22px; margin: 22px 0; }
+
+/* ---------- Organisateurs ---------- */
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 22px; }
+.person { border: 1px solid var(--border); border-radius: 8px; padding: 22px; background: #fff; }
+.person h4 { margin: 0; font-size: 18px; color: var(--primary); }
+.person .aff { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+.person p { font-size: 14.5px; margin: 8px 0; }
+
+/* ---------- Pied de page ---------- */
+footer { background: var(--primary); color: rgba(255,255,255,.8); padding: 28px 0; font-size: 14px; }
+footer a { color: #fff; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  nav ul { display: none; }
+  .hero { padding: 56px 0; }
+  .hero h1 { font-size: 34px; }
+  .hero .subtitle { font-size: 18px; }
+  section { padding: 46px 0; }
+}
